@@ -4,7 +4,11 @@ lists the tools and calls each one (no LLM / API key needed).
 """
 import asyncio
 from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain.chat_models import init_chat_model
 
+
+from dotenv import load_dotenv
+load_dotenv()
 
 async def main():
     client = MultiServerMCPClient(
@@ -37,6 +41,33 @@ async def main():
     # from langgraph.prebuilt import create_react_agent
     # agent = create_react_agent("anthropic:claude-sonnet-4-5", tools)
     # await agent.ainvoke({"messages": "Should I carry an umbrella in Indore?"})
+
+    from langchain.agents import create_agent
+    # from langchain_core.prompts import ChatPromptTemplate
+    # from langchain_core.output_parsers import JsonOutputParser
+    # import json
+
+    # Initialize LLM
+    llm = init_chat_model(
+        model="openai:gpt-4o-mini",  # or "anthropic:claude-sonnet-4-5"
+        temperature=0.7
+    )
+
+    agent = create_agent(
+    llm,
+    tools,
+    system_prompt="You are a helpful weather assistant. Use the tools for real data.",
+    )
+
+    questions = [
+        "What is the weather in Lakshdwwep right now?",
+        "Is Lakshdwwep warmer than Indore today?",
+        "What should I wear in Lakshdwwep?",
+    ]
+    for q in questions:
+        result = await agent.ainvoke({"messages": [{"role": "user", "content": q}]})
+        print(f"\nQ: {q}\nA: {result['messages'][-1].content}")
+
 
 # asyncio.run(): the entry point that starts the event loop and runs your main coroutine.
 if __name__ == "__main__":
