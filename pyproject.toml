@@ -12,6 +12,10 @@ dependencies = [
     "langsmith[openai-agents]>=0.14.11",
     "python-dotenv>=1.2.4",
     "tavily>=1.1.0",
+    "mcp",
+    "langchain-core",
+    "langchain-mcp-adapters",
+    "requests",
 ]
 
 [project.scripts]
