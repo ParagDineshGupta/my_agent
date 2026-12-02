@@ -34,7 +34,12 @@ Run the installed command:
 
 ```sh
 uv run my-agent
+uv run multiagent
 ```
+
+After activating `.venv`, you can also run `my-agent` or `multiagent` directly
+in zsh. Without activating the environment, use `uv run` so the command is
+resolved from the project's virtual environment.
 
 Or call the package entry point through Python:
 

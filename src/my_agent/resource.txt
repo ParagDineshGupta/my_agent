@@ -16,3 +16,13 @@ trigger: the condition that starts summarization. when to start summarizing.
 keep: how much recent history to leave untouched. example: last 20 messages.
 model: the model used to write the summary. A cheaper, smaller one works well here.
 ***
+
+
+uvx: runs a Python package as a standalone tool, pulling it into a disposable environment if it isn’t already cached. Similar idea to npx for Node.
+uv run: runs a command using your project’s own virtual environment and locked dependencies.
+python -m <module>: tells Python to find and execute a module by its import name, rather than by file path.
+
+Token: a chunk of text (roughly ¾ of a word) that the model is priced on, for both input and output.
+Tool schema: the JSON description of a tool’s name, purpose, and parameters that gets sent to the LLM so it knows what’s callable.
+Agent loop: the repeated cycle of model call → tool call → model call until a final answer is produced.
+Context window: the total token budget per request, including system prompt, history, tool schemas, and the new message.

@@ -15,11 +15,12 @@ dependencies = [
     "mcp",
     "langchain-core",
     "langchain-mcp-adapters",
-    "requests",
-]
+    "requests"
+    ]
 
 [project.scripts]
 my-agent = "my_agent:main"
+multiagent = "my_agent.multiagent:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
