@@ -22,6 +22,13 @@ uvx: runs a Python package as a standalone tool, pulling it into a disposable en
 uv run: runs a command using your project’s own virtual environment and locked dependencies.
 python -m <module>: tells Python to find and execute a module by its import name, rather than by file path.
 
+Semantic matching:
+ comparing the meaning of two sentences, not their exact words.
+Embedding:
+ a list of numbers that represents the meaning of a text.
+Cosine similarity:
+ a score (0 to 1) of how close two embeddings are.
+
 Token: a chunk of text (roughly ¾ of a word) that the model is priced on, for both input and output.
 Tool schema: the JSON description of a tool’s name, purpose, and parameters that gets sent to the LLM so it knows what’s callable.
 Agent loop: the repeated cycle of model call → tool call → model call until a final answer is produced.

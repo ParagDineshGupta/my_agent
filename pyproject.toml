@@ -15,8 +15,10 @@ dependencies = [
     "mcp",
     "langchain-core",
     "langchain-mcp-adapters",
-    "requests"
-    ]
+    "requests",
+    "langgraph>=1.2.15",
+    "pydantic>=2.14.1",
+]
 
 [project.scripts]
 my-agent = "my_agent:main"
