@@ -10,8 +10,9 @@ def get_llm():
         temperature=0.7
     )
 
-def chat(graph: StateGraph):
+def chat(graph: StateGraph, get_state: callable = None, get_response: callable = None):
     config = {"configurable":{"thread_id":"my-bot-1"}}
+
     while True:
         query = input("User: ")
         if query.lower() in ["quit", "exit", "bye"]:
@@ -19,11 +20,14 @@ def chat(graph: StateGraph):
             break
 
         print("You:", query)
+        graph_state = {"messages":[{"role":"user", "content": query}]} if get_state is None else get_state(query)
 
         res = graph.invoke(
-            {"messages":[{"role":"user", "content":query}]},
+            graph_state,
             config
             )
 
-        ans = res["messages"][-1].content
-        print("AI: ", ans)
+        # ans = res["messages"][-1].content
+        print("AI: ", res)
+        if get_response:
+            get_response(res)
