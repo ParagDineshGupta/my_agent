@@ -22,6 +22,7 @@ def chat(graph: StateGraph, get_state: callable = None, get_response: callable =
         print("You:", query)
         graph_state = {"messages":[{"role":"user", "content": query}]} if get_state is None else get_state(query)
 
+        # invoke: Runs the graph once and returns the final state, All state fields are returned
         res = graph.invoke(
             graph_state,
             config

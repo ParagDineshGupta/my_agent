@@ -59,6 +59,7 @@ def check_question_category(state:FlowState) -> FlowState:
     return state
 
 # %%
+# Routing function, conditional edge: A function that reads the state and returns the next node name or a list of names to run several nodes at once.
 def route(state:FlowState) -> Literal['coding', 'google_search', 'weather']:
     return state.category
 
@@ -95,7 +96,13 @@ graph.add_node("weather", weather_node)
 graph.add_node("google_search", google_search_node)
 
 graph.add_edge(START, "check_question_category")
-graph.add_conditional_edges("check_question_category", route)
+# Conditional edge: An edge whose destination depends on the state what it returns.
+graph.add_conditional_edges("check_question_category", route, {
+    "coding": "coding",
+    "weather": "weather",
+    "google_search": "google_search"
+    # "other": "END"
+}) # 3rd optional param is used for mapping the state to the next node name.
 graph.add_edge("coding", END)
 graph.add_edge("weather", END)
 graph.add_edge("google_search", END)
