@@ -6,6 +6,9 @@ dist/
 wheels/
 *.egg-info
 
+# data files
+chroma_db
+Resume.pdf
 # Virtual environments
 .venv
 .env

@@ -1,4 +1,5 @@
 # isolated file
+import os
 
 from dotenv import load_dotenv
 
@@ -19,14 +20,14 @@ def square(x: float) -> float:
 from langchain.agents import create_agent
 
 # create subagents
-
+MODEL_NAME = os.getenv("AGENT_MODEL", "openai:gpt-4o-mini")
 subagent_1 = create_agent(
-    model='gpt-5-nano',
+    model=MODEL_NAME,
     tools=[square_root]
 )
 
 subagent_2 = create_agent(
-    model='gpt-5-nano',
+    model=MODEL_NAME,
     tools=[square]
 )
 
@@ -47,7 +48,7 @@ def call_subagent_2(x: float) -> float:
 ## Creating the main agent
 
 main_agent = create_agent(
-    model='gpt-5-nano',
+    model=MODEL_NAME,
     tools=[call_subagent_1, call_subagent_2],
     system_prompt="You are a helpful assistant who can call subagents to calculate the square root or square of a number.")
 

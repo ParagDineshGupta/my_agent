@@ -1,8 +1,22 @@
 
 from langchain.chat_models import init_chat_model
 from langgraph.graph import StateGraph
+
 from dotenv import load_dotenv
 load_dotenv()
+
+from langchain_openai import OpenAIEmbeddings
+from langchain_chroma import Chroma
+
+def get_vector_store():
+    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+
+    vector_store = Chroma(
+        collection_name="my_docs",
+        embedding_function=embeddings,
+        persist_directory="./chroma_db",   # data saved here
+    )
+    return vector_store
 
 def get_llm():
     return init_chat_model(
